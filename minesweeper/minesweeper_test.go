@@ -37,3 +37,83 @@ func TestTestCreationOfBoardNegativeTest(t *testing.T) {
 	}
 
 }
+
+func TestValidateClickIsWithinBoardRange(t *testing.T) {
+	input := [][]rune{
+		{'E', 'E', 'E', 'E', 'E'},
+		{'E', 'E', 'M', 'E', 'E'},
+		{'E', 'E', 'E', 'E', 'E'},
+		{'E', 'E', 'E', 'E', 'E'},
+	}
+
+	board, _ := NewBoard(input)
+
+	coordinates := []int{1, 1}
+
+	_, err := board.CalculateNeighbourMines(coordinates)
+
+	if err != nil {
+		t.Errorf("error should be nil for a valid click inside the board")
+	}
+
+}
+
+func TestValidateClickIsOutsideBoardRangeNegativeXCoordinate(t *testing.T) {
+	input := [][]rune{
+		{'E', 'E', 'E', 'E', 'E'},
+		{'E', 'E', 'M', 'E', 'E'},
+		{'E', 'E', 'E', 'E', 'E'},
+		{'E', 'E', 'E', 'E', 'E'},
+	}
+
+	board, _ := NewBoard(input)
+
+	coordinates := []int{-1, 1}
+
+	_, err := board.CalculateNeighbourMines(coordinates)
+
+	if err == nil {
+		t.Errorf("the click %v is outside the board range", coordinates)
+	}
+
+}
+
+func TestValidateClickIsOutsideBoardRangeNegativeYCoordinate(t *testing.T) {
+	input := [][]rune{
+		{'E', 'E', 'E', 'E', 'E'},
+		{'E', 'E', 'M', 'E', 'E'},
+		{'E', 'E', 'E', 'E', 'E'},
+		{'E', 'E', 'E', 'E', 'E'},
+	}
+
+	board, _ := NewBoard(input)
+
+	coordinates := []int{1, -1}
+
+	_, err := board.CalculateNeighbourMines(coordinates)
+
+	if err == nil {
+		t.Errorf("the click %v is outside the board range", coordinates)
+	}
+
+}
+
+func TestClickShouldNotBeAllowedWithBothClickCoordinatesNegative(t *testing.T) {
+	input := [][]rune{
+		{'E', 'E', 'E', 'E', 'E'},
+		{'E', 'E', 'M', 'E', 'E'},
+		{'E', 'E', 'E', 'E', 'E'},
+		{'E', 'E', 'E', 'E', 'E'},
+	}
+
+	board, _ := NewBoard(input)
+
+	coordinates := []int{-1, -1}
+
+	_, err := board.CalculateNeighbourMines(coordinates)
+
+	if err == nil {
+		t.Errorf("the click %v is outside the board range", coordinates)
+	}
+
+}
