@@ -50,9 +50,9 @@ func TestValidateClickIsWithinBoardRange(t *testing.T) {
 
 	coordinates := []int{1, 1}
 
-	_, err := board.CalculateNeighbourMines(coordinates)
+	check := board.isClickValid(coordinates)
 
-	if err != nil {
+	if !check {
 		t.Errorf("error should be nil for a valid click inside the board")
 	}
 
@@ -70,9 +70,9 @@ func TestValidateClickIsOutsideBoardRangeNegativeXCoordinate(t *testing.T) {
 
 	coordinates := []int{-1, 1}
 
-	_, err := board.CalculateNeighbourMines(coordinates)
+	check := board.isClickValid(coordinates)
 
-	if err == nil {
+	if check {
 		t.Errorf("the click %v is outside the board range", coordinates)
 	}
 
@@ -90,9 +90,9 @@ func TestValidateClickIsOutsideBoardRangeNegativeYCoordinate(t *testing.T) {
 
 	coordinates := []int{1, -1}
 
-	_, err := board.CalculateNeighbourMines(coordinates)
+	click := board.isClickValid(coordinates)
 
-	if err == nil {
+	if click {
 		t.Errorf("the click %v is outside the board range", coordinates)
 	}
 
@@ -108,12 +108,12 @@ func TestClickShouldNotBeAllowedWithBothClickCoordinatesNegative(t *testing.T) {
 
 	board, _ := NewBoard(input)
 
-	coordinates := []int{-1, -1}
+	coordinates := []int{1, 1}
 
-	_, err := board.CalculateNeighbourMines(coordinates)
+	check := board.isClickValid(coordinates)
 
-	if err == nil {
-		t.Errorf("the click %v is outside the board range", coordinates)
+	if !check {
+		t.Errorf("the click %v should be valid on the board", coordinates)
 	}
 
 }

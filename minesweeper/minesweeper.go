@@ -9,15 +9,23 @@ type Board struct {
 }
 
 func (b *Board) CalculateNeighbourMines(coordinates []int) (int, error) {
+
+	if !b.isClickValid(coordinates) {
+		return 0, errors.New("click out of range")
+	}
+
+	return 0, nil
+}
+
+func (b *Board) isClickValid(coordinates []int) bool {
 	rowLength := len(b.Layout)
 	colLength := len(b.Layout[0])
 
 	if coordinates[0] < 0 || coordinates[0] > rowLength-1 || coordinates[1] < 0 || coordinates[1] > colLength-1 {
-		return 0, errors.New("click coordinates cannot be outside the board")
+		return false
 	}
 
-	return 0, nil
-
+	return true
 }
 
 func NewBoard(input [][]rune) (*Board, error) {
