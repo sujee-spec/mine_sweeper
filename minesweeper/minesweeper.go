@@ -14,7 +14,22 @@ func (b *Board) CalculateNeighbourMines(coordinates []int) (int, error) {
 		return 0, errors.New("click out of range")
 	}
 
-	return 0, nil
+	dir := [][]int{
+		{-1, -1}, {-1, 0}, {-1, 1},
+		{0, -1}, {0, 1},
+		{1, -1}, {1, 0}, {1, 1},
+	}
+	counter := 0
+
+	for i := range dir {
+		x := coordinates[0] + dir[i][0]
+		y := coordinates[1] + dir[i][1]
+		if x >= 0 && x < len(b.Layout) && y >= 0 && y < len(b.Layout[0]) && b.Layout[x][y] == 'M' {
+			counter++
+		}
+	}
+
+	return counter, nil
 }
 
 func (b *Board) isClickValid(coordinates []int) bool {

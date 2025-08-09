@@ -117,3 +117,27 @@ func TestClickShouldNotBeAllowedWithBothClickCoordinatesNegative(t *testing.T) {
 	}
 
 }
+
+func TestCheckNumberOfNeighbourMines(t *testing.T) {
+	input := [][]rune{
+		{'E', 'E', 'E', 'E', 'E'},
+		{'M', 'E', 'E', 'E', 'E'},
+		{'M', 'M', 'E', 'E', 'E'},
+		{'E', 'E', 'E', 'E', 'E'},
+	}
+
+	board, _ := NewBoard(input)
+
+	coordinates := []int{1, 0}
+
+	mines, err := board.CalculateNeighbourMines(coordinates)
+
+	if mines != 2 {
+		t.Errorf("there should be 2 neighbouring mines")
+	}
+
+	if err != nil {
+		t.Errorf("there should be 2 mines with click %v", coordinates)
+	}
+
+}
