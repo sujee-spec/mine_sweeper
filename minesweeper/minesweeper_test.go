@@ -1,6 +1,7 @@
 package minesweeper
 
 import (
+	"reflect"
 	"testing"
 )
 
@@ -138,6 +139,64 @@ func TestCheckNumberOfNeighbourMines(t *testing.T) {
 
 	if err != nil {
 		t.Errorf("there should be 2 mines with click %v", coordinates)
+	}
+
+}
+
+func TestCheckBoardStateAfterClick(t *testing.T) {
+	input := [][]rune{
+		{'E', 'E', 'E', 'E', 'E'},
+		{'E', 'E', 'M', 'E', 'E'},
+		{'E', 'E', 'E', 'E', 'E'},
+		{'E', 'E', 'E', 'E', 'E'},
+	}
+
+	board, _ := NewBoard(input)
+
+	coordinates := []int{3, 0}
+
+	actualUpdatedBoard := board.updateBoard(coordinates)
+
+	expectedInput := [][]rune{
+		{'B', '1', 'E', '1', 'B'},
+		{'B', '1', 'M', '1', 'B'},
+		{'B', '1', '1', '1', 'B'},
+		{'B', 'B', 'B', 'B', 'B'},
+	}
+
+	expectedBoard, _ := NewBoard(expectedInput)
+
+	if !reflect.DeepEqual(actualUpdatedBoard.Layout, expectedBoard.Layout) {
+		t.Errorf("expect board %v and actual board %v should be equal", expectedBoard, actualUpdatedBoard)
+	}
+
+}
+
+func TestCheckBoardStateAfterClickOnMine(t *testing.T) {
+	input := [][]rune{
+		{'B', '1', 'E', '1', 'B'},
+		{'B', '1', 'M', '1', 'B'},
+		{'B', '1', '1', '1', 'B'},
+		{'B', 'B', 'B', 'B', 'B'},
+	}
+
+	board, _ := NewBoard(input)
+
+	coordinates := []int{1, 2}
+
+	actualUpdatedBoard := board.updateBoard(coordinates)
+
+	expectedInput := [][]rune{
+		{'B', '1', 'E', '1', 'B'},
+		{'B', '1', 'X', '1', 'B'},
+		{'B', '1', '1', '1', 'B'},
+		{'B', 'B', 'B', 'B', 'B'},
+	}
+
+	expectedBoard, _ := NewBoard(expectedInput)
+
+	if !reflect.DeepEqual(actualUpdatedBoard.Layout, expectedBoard.Layout) {
+		t.Errorf("expect board %v and actual board %v should be equal", expectedBoard, actualUpdatedBoard)
 	}
 
 }
